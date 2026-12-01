@@ -1,0 +1,5 @@
+name: zhihu_operations
+title: Zhihu Operations
+description: Operate a Zhihu account safely, covering the creator check-in, verified answer and comment publishing without fixed quotas, and the proven Yanxuan story submission workaround for the editor fake save bug.
+category: Work and knowledge
+include_in_prompt: false

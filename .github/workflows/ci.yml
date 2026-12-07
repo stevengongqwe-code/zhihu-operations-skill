@@ -1,0 +1,52 @@
+name: Skill Lint
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zhihu-skill-lint-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate skill.yaml, SKILL.md, and privacy hygiene
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          root = Path(".")
+          skill_md = (root / "SKILL.md").read_text(encoding="utf-8")
+          readme_md = (root / "README.md").read_text(encoding="utf-8")
+          skill_yaml = (root / "skill.yaml").read_text(encoding="utf-8")
+
+          assert len(skill_md.strip()) > 200, "SKILL.md unexpectedly short"
+          assert len(readme_md.strip()) > 100, "README.md unexpectedly short"
+
+          for key in ("name:", "title:", "description:", "category:"):
+              assert re.search(rf"^{key}\s+\S+", skill_yaml, re.M), f"Missing {key} in skill.yaml"
+
+          banned = [
+              r"/opt/",
+              r"/Users/",
+              r"/home/",
+              r"(ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9_]{36,}",
+              r"AIzaSy[0-9A-Za-z_-]{33}",
+          ]
+          for fn in ("SKILL.md", "README.md", "skill.yaml"):
+              txt = (root / fn).read_text(encoding="utf-8")
+              for pat in banned:
+                  assert not re.search(pat, txt), f"Forbidden pattern {pat} in {fn}"
+
+          print("Skill validation PASSED")
+          PY

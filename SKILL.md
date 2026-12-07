@@ -72,9 +72,9 @@
 
 ## Available connectors
 
-- Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
+- If your agent host supports skill or connector discovery, search for browser automation or MCP connectors first.
 
-- If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
+- If no built-in connector fits, use a standard Web/Browser MCP server or an authorized browser automation tool configured in your own environment, rather than hardcoding host-specific paths.
 
 ## Alternatives for better results
 

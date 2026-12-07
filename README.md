@@ -6,18 +6,23 @@ An agent skill for operating a Zhihu account, distilled from two workflows verif
 
 ## 它解决什么问题
 
-- 盐选编辑器假保存：直接逐节往盐选编辑器里填正文，编辑器显示有字、草稿显示已存云端，重载后却只剩最后一段。本 Skill 给出跑通的解法：先把全文暂存到知乎专栏草稿，再整篇粘贴回盐选编辑器，存草稿后必须重载核验首尾两节都在，确认完整才申请签约。
-- 发布不核验：点完发布就报成功是不可靠的。本 Skill 要求每篇发布后重开问题页，核对回答数加一且内容可见，才算发布成功。
-- 批量运营被平台标记：固定篇数配额、整齐的发布节奏、模板化措辞、每篇挂同一个域名链接，这一套组合曾让真实账号被知乎标记为批量 AI 生成内容并折叠。本 Skill 把这条教训写成了硬规则：不设固定配额、每批发布前经账号主人批准、AI 辅助如实声明、只写本人确实知道的内容。
+- **盐选编辑器假保存**：直接逐节往盐选编辑器里填正文，编辑器显示有字、草稿显示已存云端，重载后却只剩最后一段。本 Skill 给出跑通的解法：先把全文暂存到知乎专栏草稿，再整篇粘贴回盐选编辑器，存草稿后必须重载核验首尾两节都在，确认完整才申请签约。
+- **发布不核验**：点完发布就报成功是不可靠的。本 Skill 要求每篇发布后重开问题页，核对回答数加一且内容可见，才算发布成功。
+- **批量运营被平台标记**：固定篇数配额、整齐的发布节奏、模板化措辞、每篇挂同一个域名链接，这一套组合曾让真实账号被知乎标记为批量 AI 生成内容并折叠。本 Skill 把这条教训写成了硬规则：不设固定配额、每批发布前经账号主人批准、AI 辅助如实声明、只写本人确实知道的内容。
 
-## 文件
+## 仓库结构
 
-- `SKILL.md` 是 Skill 本体，给 AI 助手的操作手册，包含停止条件、审批门、每日例行步骤、盐选投稿步骤和日报格式。
-- `skill.yaml` 是 Skill 描述文件，名称、标题、简介和分类都在这里。
+| 文件 | 说明 |
+|---|---|
+| `SKILL.md` | Skill 核心操作规程（停止条件、审批门、每日例行、盐选投稿防丢稿、日报格式） |
+| `skill.yaml` | Skill 元数据清单（`name`、`title`、`description`、`category`） |
+| `.github/workflows/ci.yml` | 自动化校验 `skill.yaml` 字段完整性、文档非空与本地绝对路径/凭据卫生 |
+| `LICENSE` | [MIT License](LICENSE) |
 
 ## 使用方法
 
-把 `SKILL.md` 和 `skill.yaml` 放进你的 AI 助手自定义 Skill 目录（例如 Muse 的 `~/workspace/custom-skills/zhihu_operations/`），助手在遇到知乎运营任务时就能检索并调用。也可以直接把 `SKILL.md` 全文作为操作规程喂给任何能操作浏览器的 AI 助手。
+- **Agent Skill 宿主**：将 `SKILL.md` 与 `skill.yaml` 放入支持自定义 Skill 的 AI 助手目录（如兼容 `SKILL.md` 规范的本地工作区或自定义 Skill 目录），搭配浏览器操作能力（Playwright / Browser MCP）即可按规程执行。
+- **通用对话/Prompt 模式**：也可以直接将 `SKILL.md` 内容作为操作规程提供给任意具备浏览器交互能力的 AI 助手。
 
 ## 安全边界
 
@@ -27,4 +32,4 @@ An agent skill for operating a Zhihu account, distilled from two workflows verif
 
 ## License
 
-MIT
+[MIT License](LICENSE)
